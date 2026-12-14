@@ -37,7 +37,7 @@ body{
     radial-gradient(700px 500px at 50% 108%,rgba(62,230,168,.07),transparent 60%),
     linear-gradient(180deg,#05080f,#070d18 42%,#04070d);
   color:var(--text);font-family:var(--body);min-height:100vh;
-  padding:18px 16px 60px;
+  padding:calc(18px + env(safe-area-inset-top)) 16px 60px;
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -48,6 +48,117 @@ body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(circle at 50% 0,rgba(62,217,255,.06),transparent 55%);
 }
+
+
+/* ---------- 参考食物 ---------- */
+.ref-row{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;margin-bottom:5px;
+  border:1px solid rgba(62,217,255,.13);background:rgba(255,255,255,.022);
+  cursor:pointer;transition:.16s;
+}
+.ref-row:active{background:rgba(62,217,255,.16);border-color:var(--cyan);transform:scale(.99)}
+.ref-row:hover{background:rgba(62,217,255,.075);border-color:rgba(62,217,255,.34)}
+.ref-idx{
+  width:17px;height:17px;flex:0 0 17px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:9.5px;color:var(--cyan);
+  border:1px solid rgba(62,217,255,.34);background:rgba(62,217,255,.09);
+}
+.ref-name{flex:1;font-size:12.5px;line-height:1.55;color:#c8dced}
+.ref-kcal{font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap}
+
+@media(max-width:820px){
+  .ref-row{padding:12px 12px;gap:10px}
+  .ref-name{font-size:13px}
+  .ref-idx{width:20px;height:20px;flex:0 0 20px;font-size:10.5px}
+  .ref-kcal{font-size:10.5px}
+}
+
+/* ---------- 开屏加载动画 ---------- */
+.boot{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at 50% 40%,#08182c,#03060c 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;transition:opacity .55s ease,visibility .55s;
+}
+.boot.hide{opacity:0;visibility:hidden;pointer-events:none}
+.boot-rune{
+  width:112px;height:112px;position:relative;margin-bottom:30px;
+  display:grid;place-items:center;
+}
+.boot-rune .ring{
+  position:absolute;inset:0;border:1px solid rgba(62,217,255,.28);
+  border-radius:50%;animation:spin 3.4s linear infinite;
+}
+.boot-rune .ring:nth-child(2){
+  inset:11px;border-color:rgba(139,125,255,.34);
+  animation:spin 2.4s linear infinite reverse;
+  border-style:dashed;
+}
+.boot-rune .ring:nth-child(3){
+  inset:23px;border-color:rgba(62,217,255,.55);
+  animation:spin 1.7s linear infinite;
+  border-top-color:transparent;border-right-color:transparent;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-rune .core{
+  width:46px;height:46px;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(circle,rgba(62,217,255,.42),rgba(8,20,38,.9));
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  animation:corePulse 1.5s ease-in-out infinite;
+}
+@keyframes corePulse{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  50%{transform:scale(1.13);filter:brightness(1.55)}
+}
+.boot-title{
+  font-size:20px;font-weight:800;letter-spacing:.42em;color:#dff3ff;
+  text-indent:.42em;margin-bottom:9px;
+  text-shadow:0 0 22px rgba(62,217,255,.85),0 0 48px rgba(62,217,255,.4);
+  animation:titleIn .9s ease-out;
+}
+@keyframes titleIn{
+  from{opacity:0;letter-spacing:.9em;filter:blur(7px)}
+  to{opacity:1;letter-spacing:.42em;filter:blur(0)}
+}
+.boot-sub{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;
+  color:rgba(109,139,171,.9);margin-bottom:34px;
+}
+.boot-bar{
+  width:min(216px,62vw);height:2px;background:rgba(255,255,255,.07);
+  overflow:hidden;margin-bottom:13px;
+}
+.boot-bar i{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),#fff);
+  box-shadow:0 0 14px var(--cyan);
+  animation:bootLoad 1.85s cubic-bezier(.3,.9,.3,1) forwards;
+}
+@keyframes bootLoad{0%{width:0}62%{width:74%}100%{width:100%}}
+.boot-txt{
+  font-family:var(--mono);font-size:10px;color:rgba(62,217,255,.72);
+  letter-spacing:.15em;min-height:15px;
+}
+.boot-lines{
+  position:absolute;bottom:44px;left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:8.5px;line-height:1.9;
+  color:rgba(62,217,255,.24);letter-spacing:.16em;
+}
+
+/* ---------- 顶栏（吸顶） ---------- */
+.topbar{
+  position:sticky;top:0;z-index:70;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:linear-gradient(90deg,rgba(8,20,38,.96),rgba(6,14,26,.93) 45%,rgba(12,22,44,.96));
+  margin:0 0 12px;padding:13px 16px;
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(62,217,255,.5),transparent);
+}
+
+/* HUD 不吸顶，只顶栏吸顶，避免两层重叠 */
+.hud{position:relative;z-index:1;}
 
 /* ---------- 底部导航（移动端） ---------- */
 .bnav{
@@ -167,13 +278,13 @@ body::after{
 
 /* ---------- 移动端适配 ---------- */
 @media(max-width:820px){
-  body{padding:10px 10px calc(78px + env(safe-area-inset-bottom))}
+  body{padding:calc(10px + env(safe-area-inset-top)) 10px calc(78px + env(safe-area-inset-bottom))}
   .bnav{display:block}
   .grid{grid-template-columns:1fr;gap:10px}
   .wrap{max-width:100%}
 
-  /* 顶部栏压缩 */
-  .topbar{padding:10px 12px;margin-bottom:9px}
+  /* 顶部栏压缩（吸顶时不占太多高度） */
+  .topbar{padding:9px 12px;margin-bottom:7px}
   .tb-row{gap:9px}
   .title{font-size:15px;letter-spacing:.1em}
   .subtitle{font-size:9px;letter-spacing:.1em}
@@ -281,7 +392,7 @@ body::after{
 
 /* ---------- 顶部 ---------- */
 .topbar{
-  position:relative;padding:16px 20px;margin-bottom:16px;
+  position:relative;padding:16px 20px;margin-bottom:0;
   background:linear-gradient(90deg,rgba(62,217,255,.10),rgba(74,125,255,.04) 45%,rgba(139,125,255,.10));
   border:1px solid var(--line);
   clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
@@ -620,6 +731,17 @@ textarea.diet-in:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(62,217
 </style>
 </head>
 <body>
+<div class="boot" id="boot">
+  <div class="boot-rune">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <span class="core">◈</span>
+  </div>
+  <div class="boot-title">觉 醒 系 统</div>
+  <div class="boot-sub">AWAKENED SYSTEM</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-txt" id="bootTxt">正在建立连接…</div>
+  <div class="boot-lines" id="bootLines"></div>
+</div>
 <div class="wrap">
 
   <div class="topbar">
@@ -1755,6 +1877,31 @@ const DIRS=[
    ex:['回看本周饮食记录','找出一次失控的触发点','只改一个地方']}
 ];
 
+/* 每餐参考食物：按星期几（0=周一）给 3-5 个可点选项，含热量区间 */
+const MEAL_REF = {
+  0:{ breakfast:[['水煮蛋 ×2 + 无糖豆浆 350ml','约 300'],['全麦三明治（蛋+生菜）','约 320'],['燕麦 40g + 无糖牛奶 + 蓝莓','约 330']],
+      lunch:[['照烧鸡腿饭（米饭 2/3）','约 620'],['牛肉粉（面 2/3，不喝汤）','约 600'],['轻食沙拉 + 鸡胸 120g','约 550']],
+      dinner:[['白灼虾 200g + 蒜蓉西兰花','约 380'],['番茄豆腐汤 + 煎鸡胸 100g','约 400'],['清蒸鱼 200g + 凉拌黄瓜','约 420']] },
+  1:{ breakfast:[['希腊酸奶 150g + 坚果 10g','约 300'],['茶叶蛋 ×2 + 黑咖啡','约 200'],['玉米 1 根 + 鸡蛋 2 个','约 320']],
+      lunch:[['沙县：馄饨 8 个 + 蒸饺 4 个','约 600'],['黄焖鸡（米饭减半，多青菜）','约 620'],['日式咖喱鸡（饭 2/3）','约 640']],
+      dinner:[['清汤麻辣烫：3 荤 5 素，无麻酱','约 430'],['卤鸡腿 1 个（去皮）+ 凉拌木耳','约 400'],['蔬菜汤 + 香煎豆腐 150g','约 380']] },
+  2:{ breakfast:[['全麦面包 2 片 + 煎蛋 1 个','约 340'],['无糖豆浆 + 鸡蛋饼（少油）','约 350'],['酸奶 + 半个苹果 + 燕麦','约 310']],
+      lunch:[['板烧鸡腿堡 + 无糖可乐','约 560'],['粤式白切鸡 + 油麦菜 + 半碗饭','约 600'],['烤鱼（少油）+ 青菜','约 580']],
+      dinner:[['韩式豆腐锅（少饭，不吃泡面）','约 430'],['鸡胸肉沙拉碗 + 油醋汁','约 390'],['清炒时蔬 + 虾仁 150g','约 370']] },
+  3:{ breakfast:[['水煮蛋 ×2 + 玉米半根','约 280'],['燕麦 + 无糖牛奶 + 奇亚籽','约 320'],['全麦吐司 + 花生酱薄涂','约 330']],
+      lunch:[['牛肉粉 / 拉面（面 2/3，不喝汤）','约 620'],['轻食 bowl + 三文鱼','约 590'],['香菇滑鸡饭（饭减半）','约 600']],
+      dinner:[['番茄鸡蛋汤 + 白灼菜心','约 350'],['香煎鸡胸 120g + 西兰花','约 390'],['虾仁蒸蛋 + 凉拌菠菜','约 360']] },
+  4:{ breakfast:[['全麦三明治 + 黑咖啡','约 340'],['鸡蛋 2 个 + 无糖豆浆','约 300'],['酸奶 + 坚果 + 蓝莓','约 320']],
+      lunch:[['自由餐：想吃的都行，控制在 800 kcal 内','约 800'],['寿司 8 贯 + 味增汤','约 620'],['泰式青咖喱（饭 2/3）','约 650']],
+      dinner:[['清汤 + 一份蛋白 + 大量蔬菜','约 350'],['白灼虾 + 蒜蓉生菜','约 380'],['蔬菜豆腐煲','约 360']] },
+  5:{ breakfast:[['燕麦 40g + 无糖豆浆 + 鸡蛋','约 340'],['全麦面包 + 煎蛋 + 半个牛油果','约 350'],['紫薯 1 个 + 鸡蛋 2 个','约 330']],
+      lunch:[['清汤火锅：蔬菜为主 + 虾滑牛肉','约 600'],['清蒸鲈鱼 + 米饭半碗 + 青菜','约 560'],['椰子鸡（不喝汤底油）','约 580']],
+      dinner:[['白灼时蔬 + 卤牛肉 100g','约 380'],['清汤面（面少菜多）','约 400'],['蒸蛋 + 凉拌海带丝','约 340']] },
+  6:{ breakfast:[['自由：想吃什么吃什么，别超 400','约 380'],['水煮蛋 + 玉米 + 豆浆','约 310'],['全麦贝果 + 奶油奶酪薄涂','约 350']],
+      lunch:[['家常菜：一荤两素，米饭半碗','约 600'],['饺子 10 个 + 紫菜汤','约 580'],['烤鸡腿饭（去皮，饭 2/3）','约 620']],
+      dinner:[['清粥 + 凉拌菜 + 一个鸡蛋','约 330'],['蔬菜汤 + 豆腐 + 虾仁','约 360'],['水煮菜 + 鸡胸 100g','约 350']] }
+};
+
 const ORDER_TIPS=[
   ['护身备注','<b>米饭减半 / 不要勾芡 / 不要油炸</b> —— 复制进备注框，一天至少省 200 kcal。'],
   ['酱料','<b>酱料分装，只用一半</b>。麻酱、千岛、沙拉酱、照烧汁都是热量黑洞。'],
@@ -1796,9 +1943,10 @@ function renderMeals(idx){
         m.ex.map(x=>'<code>'+x+'</code>').join('')+
       '</div>'+
     '</div>'+
-    '<div class="warnbox"><b>方向不是清单：</b>具体吃什么你自己定，只要大方向对就行。<br>'+
-    '<b>真正的红线只有三条：</b>含糖饮料、油炸、吃到撑。其余都可以商量。<br>'+
-    '<b>三餐时间：</b>早餐随便什么时候，午餐 11:30，晚餐 17:30，之后只喝水。</div>';
+    '<div class="warnbox"><b>方向不是清单：</b>下面这些只是参考，挑你想吃的，或者自己另选也行。<br>'+
+    '<b>真正的红线只有三条：</b>含糖饮料、油炸、吃到撑。<br>'+
+    '<b>三餐时间：</b>早餐随便什么时候，午餐 11:30，晚餐 17:30，之后只喝水。</div>'+
+    renderMealRef(idx);
 }
 function renderTraining(){
   const box=document.getElementById('trainBody');
@@ -2111,6 +2259,40 @@ function setView(v){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+
+/* ---------- 每餐参考食物 ---------- */
+function renderMealRef(idx){
+  const r=MEAL_REF[idx]||MEAL_REF[0];
+  const blocks=[['🌅 早餐参考',r.breakfast],['🥢 午餐参考',r.lunch],['🌙 晚餐参考',r.dinner]];
+  let html='<div class="hr"></div><div style="font-size:12px;color:#9fd8ee;letter-spacing:.1em;margin-bottom:9px">今日参考食物 · 挑一个或自己换</div>';
+  blocks.forEach(([title,list])=>{
+    html+='<div style="margin-bottom:11px">'+
+      '<div style="font-size:11.5px;color:#8fb8d4;margin-bottom:5px;letter-spacing:.05em">'+title+'</div>';
+    list.forEach((it,i)=>{
+      html+='<div class="ref-row" onclick="pickMeal(\''+title.replace(/\s/g,'')+'\',\''+it[0].replace(/'/g,"")+'\')">'+
+        '<span class="ref-idx">'+(i+1)+'</span>'+
+        '<span class="ref-name">'+it[0]+'</span>'+
+        '<span class="ref-kcal">'+it[1]+'</span>'+
+      '</div>';
+    });
+    html+='</div>';
+  });
+  return html;
+}
+function pickMeal(meal,food){
+  const m=meal.replace(/[^\u4e00-\u9fa5]/g,'');
+  const label=m.includes('早')?'早餐':m.includes('午')?'午餐':'晚餐';
+  const el=document.getElementById('dietInput');
+  if(el){
+    const cur=el.value.trim();
+    el.value=(cur?cur+'\n':'')+label+'：'+food;
+    toast('已填入「'+label+'」，可以再补充');
+    setView('diet');
+    setTimeout(()=>{ el.focus(); el.setSelectionRange(el.value.length,el.value.length);
+      el.scrollIntoView({block:'center',behavior:'smooth'}); },240);
+  }
+}
+
 /* ---------- 提醒时刻 ---------- */
 const REMINDERS=[
   {t:'07:30', k:'晨间协议', d:'空腹称重打卡 · 早餐吃什么 · 今日任务清单'},
@@ -2147,6 +2329,35 @@ function renderReminders(){
   const t=document.getElementById('rmTag');
   if(t) t.textContent = cur>=0 ? '当前 · '+REMINDERS[cur].k : '今日未开始';
 }
+
+
+/* ---------- 开屏动画 ---------- */
+(function(){
+  const lines=['SYS://awaken.boot','LOAD  hunter.profile  ...  OK',
+    'LOAD  attr.matrix      ...  OK','LOAD  quest.daily      ...  OK',
+    'LOAD  chest.table      ...  OK','AUTH  杨 · 觉醒者      ...  OK',
+    'TARGET 2027.01.23  HOME'];
+  const el=document.getElementById('bootLines');
+  if(el) el.innerHTML=lines.map(x=>'<div>'+x+'</div>').join('');
+
+  const txts=['正在建立连接…','同步猎人档案…','载入属性矩阵…','校准任务系统…','连接完成。'];
+  const tEl=document.getElementById('bootTxt');
+  let i=0;
+  const tick=setInterval(()=>{
+    i++;
+    if(tEl && i<txts.length) tEl.textContent=txts[i];
+    if(i>=txts.length) clearInterval(tick);
+  },380);
+
+  function hide(){
+    const b=document.getElementById('boot');
+    if(!b||b.classList.contains('hide')) return;
+    b.classList.add('hide');
+    setTimeout(()=>{ if(b&&b.parentNode) b.parentNode.removeChild(b); }, 700);
+  }
+  setTimeout(hide, 2050);
+  window.addEventListener('load',()=>setTimeout(hide,300));
+})();
 
 /* ---------- 启动 ---------- */
 S=load();
